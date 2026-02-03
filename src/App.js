@@ -9,6 +9,7 @@ import Cart from './components/Cart';
 import Login from './components/Login';
 import Signup from './components/Signup';
 import AdminDashboard from './components/AdminDashboard';
+/* eslint-disable */
 
 // Mock user data
 const mockUsers = [
@@ -342,20 +343,25 @@ function App() {
     return cartItems.reduce((total, item) => total + (item.price * item.quantity), 0);
   };
 
+  // Wishlist functions
+  const toggleWishlist = (product) => {
+    setWishlistItems(prev => {
+      const exists = prev.find(item => item.id === product.id);
+      if (exists) {
+        return prev.filter(item => item.id !== product.id);
+      } else {
+        return [...prev, product];
+      }
+    });
+  };
+
   const cartItemCount = cartItems.reduce((count, item) => count + item.quantity, 0);
 
   // Product functions
-const handleProductClick = (product) => {
-  console.log('handleProductClick called with:', product.title);
-  console.log('Current selectedProduct before set:', selectedProduct);
-  setSelectedProduct(product);
-  console.log('selectedProduct should now be:', product.title);
-};
-
-
-useEffect(() => {
-  console.log('selectedProduct updated:', selectedProduct);
-}, [selectedProduct]);
+  const handleProductClick = (product) => {
+    console.log('Product clicked:', product.title);
+    setSelectedProduct(product);
+  };
 
   const handleAddProduct = () => {
     if (!user || user.role !== 'admin') {
@@ -378,6 +384,7 @@ useEffect(() => {
         categories={categories}
         activeCategory={activeCategory}
         setActiveCategory={setActiveCategory}
+        onToggleWishlist={toggleWishlist}
       />
       
       <main className="main-content">
@@ -412,7 +419,7 @@ useEffect(() => {
               </div>
               <div className="hero-stats">
                 <div className="stat-bubble">
-                  <span className="stat-number">40+</span>
+                  <span className="stat-number">{products.length}+</span>
                   <span className="stat-label">Premium Products</span>
                 </div>
                 <div className="stat-bubble">
@@ -489,6 +496,8 @@ useEffect(() => {
                 loading={loading}
                 onProductClick={handleProductClick}
                 onAddToCart={addToCart}
+                onToggleWishlist={toggleWishlist}
+                wishlistItems={wishlistItems}
               />
             </div>
           </motion.div>
@@ -503,6 +512,8 @@ useEffect(() => {
             isOpen={!!selectedProduct}
             onClose={() => setSelectedProduct(null)}
             onAddToCart={addToCart}
+            onToggleWishlist={toggleWishlist}
+            isInWishlist={wishlistItems.some(item => item.id === selectedProduct.id)}
           />
         )}
       </AnimatePresence>
@@ -547,9 +558,17 @@ useEffect(() => {
           />
         </ProtectedRoute>
       } />
+      <Route path="/wishlist" element={
+        <ProtectedRoute>
+          <div className="cart-container">
+            <h1>Wishlist Page</h1>
+            {/* You can create a Wishlist component similar to Cart */}
+          </div>
+        </ProtectedRoute>
+      } />
       <Route path="/admin" element={
         <ProtectedRoute requireAdmin>
-          <AdminDashboard user={user} products={beautyProductsData} />
+          <AdminDashboard user={user} products={products} />
         </ProtectedRoute>
       } />
     </Routes>

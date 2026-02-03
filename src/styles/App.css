@@ -3050,3 +3050,71 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 16px;
   }
 }
+/* User Menu Styles */
+.user-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 10px;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  min-width: 200px;
+  z-index: 1000;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: none;
+  color: var(--dark-gray);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
+}
+
+.menu-item:hover {
+  background: var(--light-gray);
+  color: var(--primary-purple);
+}
+
+/* Mobile Menu Styles */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block !important;
+  }
+  
+  .nav-menu {
+    display: none;
+  }
+  
+  .search-container {
+    display: none;
+  }
+  
+  .mobile-menu .search-container {
+    display: block;
+  }
+  
+  .header-actions .action-btn:nth-child(1),
+  .header-actions .action-btn:nth-child(2),
+  .header-actions .action-btn:nth-child(3) {
+    display: none;
+  }
+  
+  .user-profile {
+    padding: 6px 8px 6px 6px;
+  }
+  
+  .user-info {
+    display: none;
+  }
+}
