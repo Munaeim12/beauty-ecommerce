@@ -1,14 +1,13 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   Users, Package, TrendingUp, DollarSign, 
   ShoppingBag, Activity, Filter, Download,
   Eye, CheckCircle, XCircle, Clock, BarChart,
-  PieChart, Grid, Settings, Bell
+  PieChart, Grid, Settings,
 } from 'lucide-react';
 
 const AdminDashboard = ({ user, products }) => {
-  const [loading] = useState(false);
   
   // Mock data for charts and stats
   const monthlySales = [

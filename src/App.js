@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import './styles/App.css';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import Header from './components/Header';

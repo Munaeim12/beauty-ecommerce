@@ -15,17 +15,12 @@ const ProductCard = ({ product, index, onClick, onAddToCart }) => {
     onAddToCart(product);
   };
 
-const handleCardClick = (e) => {
-  console.log('ProductCard clicked:', product.title);
-  
-  // Don't trigger if clicking on buttons
-  if (e.target.closest('button') || e.target.tagName === 'BUTTON') {
-    console.log('Button clicked, ignoring card click');
-    return;
-  }
-  console.log('Calling onClick with product:', product.id, product.title);
-  onClick(product);
-};
+  const handleCardClick = (e) => {
+    if (e.target.closest('button') || e.target.tagName === 'BUTTON') {
+      return;
+    }
+    onClick(product);
+  };
 
   const getDiscountedPrice = () => {
     if (product.discount) {
@@ -50,11 +45,22 @@ const handleCardClick = (e) => {
     >
       {/* Image Container */}
       <div className="product-image-container">
-        <img 
-          src={product.image} 
-          alt={product.title}
-          className="product-image"
-        />
+<img 
+  src={product.image} 
+  alt={product.title}
+  className="product-image"
+  style={{ 
+    width: '100%',
+    height: '100%',
+    objectFit: 'cover',
+    display: 'block',
+    margin: 0,
+    padding: 0,
+    border: 'none',
+    position: 'relative',
+    zIndex: 1
+  }}
+/>
         
         {/* Badges */}
         <div className="product-badges">
